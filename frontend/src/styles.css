@@ -1,0 +1,197 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #172620;
+  background: #e9efe9;
+  font-synthesis: none;
+  --green: #205b45;
+  --muted: #53665b;
+  --border: #d7e2da;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 280px;
+  min-height: 100dvh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 4vw, 48px);
+}
+
+#root { width: min(100%, 1000px); }
+
+h1, h2, p { margin: 0; }
+
+.chat {
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  min-height: 470px;
+  height: min(720px, 85dvh);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 18px 55px #203c2e13;
+}
+
+.sidebar {
+  padding: 26px 22px;
+  background: #f5f8f4;
+  border-right: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 36px;
+  flex: 0 0 auto;
+  border-radius: 13px 13px 13px 3px;
+  background: var(--green);
+  color: #fff;
+  font-size: 24px;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+h1 { font-size: 21px; }
+h2 { font-size: 19px; }
+
+.subtitle, .empty, .status, time { color: var(--muted); }
+.subtitle { margin-top: 3px; font-size: 13px; }
+
+.join-form, .profile {
+  display: grid;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.profile strong { overflow-wrap: anywhere; }
+label, .label { font-size: 14px; font-weight: 600; }
+
+input, button {
+  min-height: 44px;
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+}
+
+input { width: 100%; min-width: 0; background: white; color: inherit; }
+input::placeholder { color: #63766a; }
+
+button {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) { background: #174735; }
+button:disabled { opacity: .48; cursor: default; }
+.secondary { margin-top: 8px; background: transparent; color: var(--green); }
+.secondary:hover:not(:disabled) { background: #e2eee5; }
+
+:focus-visible { outline: 2px solid #27845f; outline-offset: 2px; }
+.notice { color: #8d2927; font-size: 14px; }
+
+.room {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+}
+
+.room-header, .composer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 19px 24px;
+}
+
+.room-header { border-bottom: 1px solid var(--border); }
+.composer { border-top: 1px solid var(--border); }
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #849087;
+}
+
+.status.online::before { background: #298254; }
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  overflow-y: auto;
+  padding: 22px 24px;
+  background: #fcfdfc;
+}
+
+.empty { margin: auto; text-align: center; }
+
+.message {
+  max-width: min(84%, 540px);
+  padding: 10px 14px;
+  border-radius: 15px 15px 15px 4px;
+  background: #edf1ed;
+  overflow-wrap: anywhere;
+}
+
+.message.own {
+  align-self: flex-end;
+  border-radius: 15px 15px 4px 15px;
+  background: #deefe4;
+}
+
+.message-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.message p { margin-top: 4px; white-space: pre-wrap; line-height: 1.45; }
+time { white-space: nowrap; font-size: 12px; }
+
+.system {
+  align-self: center;
+  padding: 4px 11px;
+  border-radius: 12px;
+  background: #eef4ed;
+  color: var(--muted);
+  font-size: 13px;
+  font-style: italic;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.system time { margin-left: 5px; }
+
+@media (max-width: 620px) {
+  .chat {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 540px;
+    height: calc(100dvh - 26px);
+    border-radius: 18px;
+  }
+
+  .sidebar { padding: 14px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .join-form, .profile { margin-top: 14px; }
+  .room-header, .composer, .messages { padding: 12px; }
+}
